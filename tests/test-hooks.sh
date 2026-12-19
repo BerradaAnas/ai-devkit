@@ -19,10 +19,14 @@ for path in /project/.env /project/.env.local /project/certs/key.pem /project/id
   input "$path" | bash "$HOOKS/protect-files.sh" 2>/dev/null
   check "protect blocks ${path#/project/}" 2 $?
 done
-for path in /project/src/app.ts /project/README.md /project/.envrc.example; do
+for path in /project/src/app.ts /project/README.md /project/.envrc.example \
+            /project/.env.example /project/config/.env.sample; do
   input "$path" | bash "$HOOKS/protect-files.sh" 2>/dev/null
   check "protect allows ${path#/project/}" 0 $?
 done
+printf '{"tool_name":"NotebookEdit","tool_input":{"notebook_path":"/project/.env"}}' \
+  | bash "$HOOKS/protect-files.sh" 2>/dev/null
+check "protect blocks NotebookEdit on .env" 2 $?
 echo 'not json' | bash "$HOOKS/protect-files.sh" 2>/dev/null
 check "protect blocks unreadable input" 2 $?
 echo '{}' | bash "$HOOKS/protect-files.sh" 2>/dev/null

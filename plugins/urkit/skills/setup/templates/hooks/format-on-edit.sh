@@ -5,7 +5,7 @@
 
 command -v jq >/dev/null 2>&1 || exit 0
 
-file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
+file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' 2>/dev/null)
 [ -z "$file" ] && exit 0
 [ -f "$file" ] || exit 0
 

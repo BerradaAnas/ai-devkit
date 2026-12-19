@@ -46,7 +46,7 @@ Offer concrete options from what you found, plus "Other".
 | Hard "never" items | `permissions.deny` or a PreToolUse hook |
 | Safe commands to run freely | `permissions.allow` |
 | Risky commands to confirm | `permissions.ask` |
-| Format or lint after edits | PostToolUse hook on `Write|Edit` |
+| Format or lint after edits | PostToolUse hook on `Write|Edit.*` |
 | Repeated multi-step jobs | `.claude/skills/<name>/SKILL.md` |
 | External services | `.mcp.json` (only on request) |
 | Language support, security checks | Official plugin, recommended with its install command |

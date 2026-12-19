@@ -1,7 +1,6 @@
 ---
 name: setup
 description: Sets up a project for AI-assisted development in Claude Code. Interviews the developer, turns their answers into a small dev-kit plan, and after they approve it builds the kit in the project folder - CLAUDE.md or AGENTS.md, .claude/rules, project skills, hooks and permissions in .claude/settings.json, and MCP servers only when asked. Uses Claude Code's own features (/init, AGENTS.md support, /doctor prompt-audit, official plugins) before writing anything of its own.
-when_to_use: The developer asks to set up, initialize, bootstrap or configure a project for Claude Code or AI coding, or to build its CLAUDE.md, rules, skills or hooks.
 argument-hint: "[what the project is, in a few words]"
 disable-model-invocation: true
 ---
@@ -40,7 +39,10 @@ The developer's own description of the project, if they gave one: $ARGUMENTS
    or from the developer. If you don't know something, leave a clearly marked
    `TODO:` line and list it in the final report.
 6. **Safe by default.** No secrets in any file. Deny reads of `.env` and
-   secret files. Show every hook script in full in the plan, since hooks run
+   secret files, and tell the developer plainly that these rules stop Claude's
+   file tools and simple shell reads like `cat .env`, but not every command
+   (`grep -r`, a script that opens the file). For a real boundary, recommend
+   Claude Code's sandboxing. Show every hook script in full in the plan, since hooks run
    on the developer's machine. Hooks never call the network. Don't install
    plugins or MCP servers yourself: give the command and let the developer run it.
 
