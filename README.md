@@ -4,147 +4,58 @@
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-A Claude Code plugin that sets up a project for AI-assisted development.
-You run one command, answer a short interview, approve a plan, and Claude
-builds the project's AI dev kit in the project folder.
+Set up any project for Claude Code in one command. urKit looks at your code,
+asks you a few questions, shows you a plan, and builds a small AI dev kit for
+your project once you approve it.
 
 <p align="center">
   <img src="docs/hero.svg" alt="Install the plugin, run /urkit:setup, approve the plan, and get CLAUDE.md, rules, skills and settings" width="880">
 </p>
 
-<!-- To use a real recording instead, save it as docs/demo.gif and change the src above. -->
-
-## Quick start
-
-In a terminal:
+## Install
 
 ```bash
 claude plugin marketplace add BerradaAnas/ai-devkit
 claude plugin install urkit@urkit-marketplace
 ```
 
-Then open Claude Code in your project and run:
+## Use
+
+Open Claude Code in your project and run:
 
 ```
 /urkit:setup a small Node API for tracking expenses
 ```
 
-The text after the command is optional. Claude looks at the project, asks a
-few questions, shows a plan, and writes nothing until you approve it.
+The description after the command is optional. Then:
 
-**Version 0.1.0 (MVP).** The kit it builds:
+1. **Look:** Claude reads your project: stack, real commands, existing AI config.
+2. **Interview:** it asks only what it couldn't find out.
+3. **Plan:** it shows every file it will create, every permission and hook.
+4. **You approve:** nothing is written until you say yes.
+5. **Build and check:** it writes the kit and checks that it works.
+
+Run `/urkit:setup` again later to update the kit.
+
+## What you get
 
 - `CLAUDE.md`, or `AGENTS.md` shared with other AI tools
-- `.claude/rules/` with path-scoped rules
-- `.claude/skills/` for the project's repeated jobs
-- hooks and permissions in `.claude/settings.json`
-- `.mcp.json`, only when you ask for MCP servers
+- `.claude/rules/` with rules for parts of your code
+- `.claude/skills/` for jobs you repeat
+- permissions and hooks in `.claude/settings.json`
+- `.mcp.json`, only if you ask for MCP servers
 
-Its main rule: use what Claude Code already offers first (`/init`, `AGENTS.md`
-support, `/import`, the skill-creator plugin, official plugins,
-`/doctor prompt-audit`) and add only what those don't cover.
-
-## Repository layout
-
-```
-.
-├── .claude-plugin/
-│   └── marketplace.json          # makes this repo a plugin marketplace
-├── plugins/
-│   └── urkit/
-│       ├── .claude-plugin/
-│       │   └── plugin.json       # plugin manifest
-│       └── skills/
-│           └── setup/
-│               ├── SKILL.md      # the skill: look, interview, plan, build, check
-│               ├── interview.md  # question bank and answer-to-file mapping
-│               ├── plan-template.md
-│               ├── checklist.md  # final checks
-│               └── templates/    # CLAUDE.md, AGENTS.md, rule, skill,
-│                                 # settings.json, mcp.json, hook scripts
-├── docs/
-│   └── hero.svg                  # README image
-├── tests/
-│   └── test-hooks.sh             # checks the hook templates with sample input
-└── README.md
-```
+It never overwrites your files, keeps the kit small, and uses Claude Code's
+own features (`/init`, official plugins, `/doctor prompt-audit`) before
+writing anything of its own.
 
 ## Requirements
 
-- Claude Code 2.1.283 or later (for `/doctor prompt-audit`; `AGENTS.md`
-  support needs 2.1.277 or later)
-- `jq` on your machine, for the hook scripts (`brew install jq`,
-  `sudo apt install jq`, or `winget install jqlang.jq`). Without it the
-  setup asks before adding hooks, and the protect hook blocks edits with a
-  message saying to install it.
-- macOS, Linux, or Windows with Git Bash (the hook scripts are bash)
+- Claude Code 2.1.283 or later
+- `jq`, for the hooks (`brew install jq`, `sudo apt install jq`, or
+  `winget install jqlang.jq`)
+- macOS, Linux, or Windows with Git Bash
 
-## Test it locally (before GitHub)
+## License
 
-From the folder that holds this README:
-
-1. Check the files and the hook templates:
-   ```bash
-   claude plugin validate .
-   claude plugin validate plugins/urkit
-   bash tests/test-hooks.sh
-   ```
-2. Try it in a test project without installing anything:
-   ```bash
-   cd ~/sandbox/test-project
-   claude --plugin-dir /path/to/this/repo/plugins/urkit
-   ```
-   Then in the session:
-   ```
-   /urkit:setup a small Node API for tracking expenses
-   ```
-3. Or install it from the local marketplace, the way users will:
-   ```bash
-   claude plugin marketplace add /path/to/this/repo
-   claude plugin install urkit@urkit-marketplace
-   ```
-   After you edit a file, run `/reload-plugins` in the session.
-
-### What to test
-
-Run it on three projects and check each item:
-
-| Test project | Check that it |
-| --- | --- |
-| Empty folder | asks what you're building first, and writes nothing before you approve |
-| Small repo with no AI config | finds the real test and lint commands, runs `/init`, stays under the size budget |
-| Repo that already has a CLAUDE.md | proposes additions only and never overwrites your file |
-
-In each one, after the build: `/memory`, `/context`, `/hooks` and
-`/permissions` show the new kit, and the hook scripts run.
-
-## Install from GitHub
-
-The repository is public, so anyone can install from it:
-
-```bash
-claude plugin marketplace add BerradaAnas/ai-devkit
-claude plugin install urkit@urkit-marketplace
-```
-
-or in a session: `/plugin marketplace add BerradaAnas/ai-devkit`.
-
-Raise `version` in `plugin.json` for each release, so users get the update.
-
-## Names
-
-The plugin is **urKit** (your kit: a dev kit for your project). Its id is
-`urkit`, so the command is `/urkit:setup`. The GitHub repository
-is still `BerradaAnas/ai-devkit`.
-
-To rename it again, change the plugin `name` in `plugin.json`, the entry
-`name` in `marketplace.json` (keep the two the same), and the folder under
-`plugins/`. Names can't start with `claude-` or `anthropic-`.
-
-## Roadmap
-
-- **v0.1 (MVP):** this version.
-- **v2:** improve what the MVP builds, using real test runs; update mode from
-  `.claude/devkit-plan.md`; evals for the skill; optional stack packs such as
-  Salesforce (Apex, LWC, `sf` CLI).
-- **Later:** other AI tools such as Gemini, through `AGENTS.md`.
+MIT. Working on urKit itself? See [CONTRIBUTING.md](CONTRIBUTING.md).
