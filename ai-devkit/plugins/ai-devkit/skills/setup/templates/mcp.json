@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "<server-name>": {
+      "type": "http",
+      "url": "<https URL from the server's official docs>"
+    },
+    "<local-server-name>": {
+      "command": "<command>",
+      "args": ["<arg>"],
+      "env": {
+        "API_TOKEN": "${API_TOKEN}"
+      }
+    }
+  }
+}

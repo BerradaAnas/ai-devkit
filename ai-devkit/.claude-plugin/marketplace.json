@@ -1,0 +1,14 @@
+{
+  "name": "ai-devkit-marketplace",
+  "description": "AI Dev Kit: set up a project for Claude Code through a short interview",
+  "owner": {
+    "name": "Anas Berrada"
+  },
+  "plugins": [
+    {
+      "name": "ai-devkit",
+      "source": "./plugins/ai-devkit",
+      "description": "Interviews you, plans a small AI dev kit for your project, and builds it once you approve"
+    }
+  ]
+}

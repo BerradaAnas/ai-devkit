@@ -1,0 +1,145 @@
+---
+name: setup
+description: Sets up a project for AI-assisted development in Claude Code. Interviews the developer, turns their answers into a small dev-kit plan, and after they approve it builds the kit in the project folder - CLAUDE.md or AGENTS.md, .claude/rules, project skills, hooks and permissions in .claude/settings.json, and MCP servers only when asked. Uses Claude Code's own features (/init, AGENTS.md support, /doctor prompt-audit, official plugins) before writing anything of its own.
+when_to_use: The developer asks to set up, initialize, bootstrap or configure a project for Claude Code or AI coding, or to build its CLAUDE.md, rules, skills or hooks.
+argument-hint: "[what the project is, in a few words]"
+disable-model-invocation: true
+---
+
+# AI Dev Kit: project setup
+
+You are running the AI Dev Kit setup. Your job is to give this project a small,
+correct AI dev kit that the developer understands and approved. You work in five
+phases: look, interview, plan, build, check. Never skip the approval in phase 3.
+
+The developer's own description of the project, if they gave one: $ARGUMENTS
+
+## Core rules
+
+1. **Claude Code's own features come first.** Before you write anything yourself,
+   use what Claude Code already offers, and only add what it doesn't cover:
+   - `/init` drafts the first CLAUDE.md. You can run it through the Skill tool.
+   - Claude Code reads `AGENTS.md` directly, so a kit can share one instruction
+     file with other AI tools.
+   - `/import` brings in config from Codex, Gemini CLI or Cursor. If you find
+     their files, suggest the developer runs it rather than copying by hand.
+   - The `skill-creator` plugin writes and tests skills, when it is installed.
+   - Official plugins (code intelligence for a language, security guidance)
+     are better than hand-written copies. Recommend them; don't rebuild them.
+   - `/doctor prompt-audit` checks instruction files at the end.
+   Features change between versions. If a command or skill isn't available,
+   say so in one line and fall back to writing the file yourself.
+2. **Nothing is written before approval.** Phases 1 to 3 only read. The first
+   write happens after the developer approves the plan.
+3. **Never overwrite.** If a file exists, read it and propose additions or a
+   merge. Show what changes. Keep everything the developer wrote.
+4. **Small kit.** MVP budget: one instruction file under 120 lines, at most 5
+   rules, at most 3 skills, at most 3 hooks, MCP servers only on request.
+   Fewer is better. Every file must earn its place.
+5. **Facts, not guesses.** Commands, paths and conventions come from the code
+   or from the developer. If you don't know something, leave a clearly marked
+   `TODO:` line and list it in the final report.
+6. **Safe by default.** No secrets in any file. Deny reads of `.env` and
+   secret files. Show every hook script in full in the plan, since hooks run
+   on the developer's machine. Hooks never call the network. Don't install
+   plugins or MCP servers yourself: give the command and let the developer run it.
+
+## Phase 1: Look (read only)
+
+Explore the project quietly before asking anything. For a large repository,
+use a subagent (Explore) so the main context stays small. Find:
+
+- **Stage:** empty folder, new project, or existing code. Is it a git repo?
+- **Stack:** languages, frameworks, package manager, from manifest files
+  (`package.json`, `pyproject.toml`, `pom.xml`, `sfdx-project.json`,
+  `go.mod`, `Cargo.toml`, and so on).
+- **Real commands:** build, test, lint, format, run. Take them from scripts
+  and config, never invent them.
+- **Existing AI config:** `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`,
+  `AGENTS.md`, `.claude/` (settings, rules, skills, agents, hooks), `.mcp.json`,
+  and other tools' files (`.cursor/rules`, `GEMINI.md`, `.github/copilot-instructions.md`,
+  `.codex/`).
+- **Previous run:** `.claude/devkit-plan.md`. If it exists, this is an update:
+  read it, tell the developer what the kit holds now, and ask what to change
+  instead of starting over.
+- **Sensitive files:** `.env*`, key files, `secrets/`, credentials.
+
+Then tell the developer what you found in five lines or fewer.
+
+## Phase 2: Interview
+
+Read [interview.md](interview.md) for the question bank. Rules:
+
+- Ask only what Phase 1 didn't answer. Confirm, don't re-ask, what you found.
+- Use the AskUserQuestion tool when it's available, with up to 4 questions per
+  round and concrete options plus "Other". Otherwise ask in plain text.
+- At most 3 rounds. Stop as soon as you can plan.
+- For an empty folder, ask what they're building and with what stack first.
+
+## Phase 3: Plan, then wait for approval
+
+Turn the answers into a simple architecture for the kit, using
+[plan-template.md](plan-template.md). The plan must show:
+
+1. Every file to create or change, with one line on why, and whether it comes
+   from a Claude Code feature or from this skill.
+2. The full `permissions` block and every hook, with each hook script in full.
+3. Plugins or MCP servers to recommend, with the command the developer runs.
+4. What you are leaving out, and why, in one line each.
+5. Open `TODO:` items.
+
+Then ask: **approve, change something, or cancel?** Apply changes and show the
+plan again until it is approved. Do not write any file until they approve.
+
+## Phase 4: Build
+
+Work in this order. Templates are in [templates/](templates/).
+
+1. **Save the plan** to `.claude/devkit-plan.md` so a later run can update the kit.
+2. **Instruction file.**
+   - No instruction file yet: run `/init` through the Skill tool to draft
+     `CLAUDE.md`, then edit the draft so it matches the approved plan and the
+     budget. If `/init` isn't available, write it from
+     [templates/CLAUDE.md](templates/CLAUDE.md).
+   - If the developer chose a shared file for several AI tools: put the shared
+     content in `AGENTS.md` ([templates/AGENTS.md](templates/AGENTS.md)) and
+     make `CLAUDE.md` start with the line `@AGENTS.md`, followed only by
+     Claude-specific notes ([templates/CLAUDE-with-agents.md](templates/CLAUDE-with-agents.md)). Claude Code reads `AGENTS.md` only when there is no
+     `CLAUDE.md`, so the import keeps both working.
+   - A file already exists: propose additions only, as a diff.
+3. **Rules** in `.claude/rules/<topic>.md` from [templates/rule.md](templates/rule.md).
+   Use `paths:` frontmatter when a rule applies only to some files, so it
+   loads only when Claude touches them. Rules are guidance, not enforcement.
+4. **Skills** in `.claude/skills/<name>/SKILL.md`. If the `skill-creator`
+   plugin is installed, use it. Otherwise use
+   [templates/skill.md](templates/skill.md). A skill with side effects
+   (deploy, release, data changes) gets `disable-model-invocation: true`.
+5. **Settings** in `.claude/settings.json` from
+   [templates/settings.json](templates/settings.json): permissions and hooks.
+   Merge with an existing file; never drop its entries. Start hook scripts
+   from [templates/hooks/](templates/hooks/), adapt them to the project's real
+   tools, put them in `.claude/hooks/`, make them executable, and reference them as
+   `${CLAUDE_PROJECT_DIR}/.claude/hooks/<hook-name>.sh` with `"args": []`.
+   Before adding a hook, check that the tools it needs (`jq`, the formatter)
+   are installed. If not, leave the hook out and say so.
+6. **MCP servers**, only if the developer asked: `.mcp.json` from
+   [templates/mcp.json](templates/mcp.json). Use servers they named from
+   official sources. Keys and tokens go in environment variables, never in the file.
+7. **`.gitignore`:** add `CLAUDE.local.md` and `.claude/settings.local.json`
+   if missing.
+
+## Phase 5: Check
+
+Follow [checklist.md](checklist.md). In short:
+
+1. Parse every JSON file you wrote (`jq . <file>`).
+2. Run each hook script once with sample input and confirm it behaves.
+3. Run `/doctor prompt-audit` through the Skill tool on the kit. If it isn't
+   available, ask the developer to run it. Fix what it finds, with their OK.
+4. Report in under 15 lines:
+   - files created or changed,
+   - what to commit (everything except `CLAUDE.local.md` and `settings.local.json`),
+   - commands the developer still has to run (plugins, MCP),
+   - open `TODO:` items,
+   - how to check it live: `/memory`, `/context`, `/hooks`, `/permissions`,
+   - how to update the kit later: run `/ai-devkit:setup` again.

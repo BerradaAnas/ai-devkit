@@ -1,0 +1,12 @@
+{
+  "name": "ai-devkit",
+  "displayName": "AI Dev Kit",
+  "version": "0.1.0",
+  "description": "Interviews you about your project, plans a small AI dev kit (CLAUDE.md or AGENTS.md, rules, skills, hooks, permissions, MCP on request) and builds it once you approve. Uses Claude Code's own features first.",
+  "author": {
+    "name": "Anas Berrada"
+  },
+  "repository": "https://github.com/BerradaAnas/ai-devkit",
+  "license": "MIT",
+  "keywords": ["setup", "init", "claude-md", "agents-md", "rules", "hooks", "skills", "devkit"]
+}
