@@ -4,6 +4,8 @@ Run these after the build. Fix problems before you report, with the
 developer's OK for anything beyond the approved plan.
 
 1. **JSON parses:** `jq . .claude/settings.json` and, if created, `jq . .mcp.json`.
+   No hook `command` holds an absolute path: each starts with the
+   CLAUDE_PROJECT_DIR variable, as in templates/settings.json.
 2. **Hook scripts run:** for each script in `.claude/hooks/`:
    - it is executable (`chmod +x`),
    - it handles sample input, for example

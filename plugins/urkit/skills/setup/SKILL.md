@@ -90,6 +90,9 @@ Turn the answers into a simple architecture for the kit, using
 4. What you are leaving out, and why, in one line each.
 5. Open `TODO:` items.
 
+Tell the developer that Claude Code protects the `.claude/` folder, so it
+will ask them to confirm each write there during the build.
+
 Then ask: **approve, change something, or cancel?** Apply changes and show the
 plan again until it is approved. Do not write any file until they approve.
 
@@ -98,6 +101,11 @@ plan again until it is approved. Do not write any file until they approve.
 Work in this order. Templates are in [templates/](templates/).
 
 1. **Save the plan** to `.claude/urkit-plan.md` so a later run can update the kit.
+   If Claude Code refuses this write (for example in a non-interactive
+   session that can't show the permission prompt), stop the build here and
+   write nothing else, so the project is never left half-built. Show the plan
+   in full and tell the developer to run `/urkit:setup` again in an
+   interactive session. Never work around the refusal with shell commands.
 2. **Instruction file.**
    - No instruction file yet: run `/init` through the Skill tool to draft
      `CLAUDE.md`, then edit the draft so it matches the approved plan and the
@@ -120,8 +128,11 @@ Work in this order. Templates are in [templates/](templates/).
    [templates/settings.json](templates/settings.json): permissions and hooks.
    Merge with an existing file; never drop its entries. Start hook scripts
    from [templates/hooks/](templates/hooks/), adapt them to the project's real
-   tools, put them in `.claude/hooks/`, make them executable, and reference them as
-   `${CLAUDE_PROJECT_DIR}/.claude/hooks/<hook-name>.sh` with `"args": []`.
+   tools, put them in `.claude/hooks/`, and make them executable. In
+   `settings.json`, copy each hook's `command` and `"args": []` exactly as
+   they are written in templates/settings.json: the path must start with the
+   CLAUDE_PROJECT_DIR variable, never with an absolute path such as
+   `/Users/...`, so the kit works on every machine and for every teammate.
    Before adding a hook, check that the tools it needs (`jq`, the formatter)
    are installed (`command -v jq`). If one is missing, don't drop the hook
    silently: tell the developer which tool is missing and the command to
@@ -138,7 +149,8 @@ Work in this order. Templates are in [templates/](templates/).
 
 Follow [checklist.md](checklist.md). In short:
 
-1. Parse every JSON file you wrote (`jq . <file>`).
+1. Parse every JSON file you wrote (`jq . <file>`), and check that no hook
+   `command` in `.claude/settings.json` holds an absolute path.
 2. Run each hook script once with sample input and confirm it behaves.
 3. Run `/doctor prompt-audit` through the Skill tool on the kit. If it isn't
    available, ask the developer to run it. Fix what it finds, with their OK.
