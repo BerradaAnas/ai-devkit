@@ -121,7 +121,11 @@ Work in this order. Templates are in [templates/](templates/).
    tools, put them in `.claude/hooks/`, make them executable, and reference them as
    `${CLAUDE_PROJECT_DIR}/.claude/hooks/<hook-name>.sh` with `"args": []`.
    Before adding a hook, check that the tools it needs (`jq`, the formatter)
-   are installed. If not, leave the hook out and say so.
+   are installed (`command -v jq`). If one is missing, don't drop the hook
+   silently: tell the developer which tool is missing and the command to
+   install it (`brew install jq`, `sudo apt install jq`, or
+   `winget install jqlang.jq`), and ask whether to add the hook now or leave
+   it out. Record the choice in `.claude/devkit-plan.md`.
 6. **MCP servers**, only if the developer asked: `.mcp.json` from
    [templates/mcp.json](templates/mcp.json). Use servers they named from
    official sources. Keys and tokens go in environment variables, never in the file.
@@ -139,7 +143,8 @@ Follow [checklist.md](checklist.md). In short:
 4. Report in under 15 lines:
    - files created or changed,
    - what to commit (everything except `CLAUDE.local.md` and `settings.local.json`),
-   - commands the developer still has to run (plugins, MCP),
+   - commands the developer still has to run (plugins, MCP, and installs
+     for any missing tool a hook needs, such as `jq`),
    - open `TODO:` items,
    - how to check it live: `/memory`, `/context`, `/hooks`, `/permissions`,
    - how to update the kit later: run `/ai-devkit:setup` again.

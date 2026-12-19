@@ -12,6 +12,11 @@ PROTECTED=(
   ".git/*"
 )
 
+if ! command -v jq >/dev/null 2>&1; then
+  echo "protect-files: jq is not installed, so edits are blocked to keep protected files safe. Install jq (brew install jq, apt install jq, or winget install jqlang.jq) or remove this hook from .claude/settings.json." >&2
+  exit 2
+fi
+
 file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null) || {
   echo "protect-files: could not read hook input" >&2
   exit 2

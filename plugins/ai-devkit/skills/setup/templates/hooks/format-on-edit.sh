@@ -3,6 +3,8 @@
 # Replace the commands in the case block with the project's real formatters.
 # Needs jq. Never fails the tool call: formatting problems are reported only.
 
+command -v jq >/dev/null 2>&1 || exit 0
+
 file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
 [ -z "$file" ] && exit 0
 [ -f "$file" ] || exit 0
