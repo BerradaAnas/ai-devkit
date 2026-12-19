@@ -23,6 +23,7 @@ Notes for working on the plugin itself. For using it, see the
 │                                 # settings.json, mcp.json, hook scripts
 ├── docs/
 │   └── hero.svg                  # README image
+├── CLAUDE.md                     # instructions for Claude when working on this repo
 ├── CONTRIBUTING.md
 ├── tests/
 │   └── test-hooks.sh             # checks the hook templates with sample input
