@@ -1,6 +1,6 @@
 # AI dev kit plan: <project name>
 
-Date: <YYYY-MM-DD> · Made with AI Dev Kit 0.1.0
+Date: <YYYY-MM-DD> · Made with urKit 0.1.0
 
 ## The project in one line
 <what it is, stack, stage>
@@ -10,11 +10,11 @@ Date: <YYYY-MM-DD> · Made with AI Dev Kit 0.1.0
 | File | Action | Comes from | Why |
 | --- | --- | --- | --- |
 | CLAUDE.md | create | /init, then edited | project summary, commands, conventions |
-| .claude/rules/testing.md | create | AI Dev Kit | test conventions, loads only for test files |
-| .claude/skills/<name>/SKILL.md | create | skill-creator or AI Dev Kit | <repeated job> |
-| .claude/settings.json | create or merge | AI Dev Kit | permissions and hooks below |
-| .claude/hooks/<hook-name>.sh | create | AI Dev Kit | <what it does> |
-| .gitignore | add 2 lines | AI Dev Kit | keep personal files out of git |
+| .claude/rules/testing.md | create | urKit | test conventions, loads only for test files |
+| .claude/skills/<name>/SKILL.md | create | skill-creator or urKit | <repeated job> |
+| .claude/settings.json | create or merge | urKit | permissions and hooks below |
+| .claude/hooks/<hook-name>.sh | create | urKit | <what it does> |
+| .gitignore | add 2 lines | urKit | keep personal files out of git |
 
 ## Permissions
 

@@ -1,15 +1,15 @@
 {
-  "name": "ai-devkit-marketplace",
+  "name": "urkit-marketplace",
   "owner": {
     "name": "Anas Berrada"
   },
   "metadata": {
-    "description": "AI Dev Kit: set up a project for Claude Code through a short interview"
+    "description": "urKit: set up a project for Claude Code through a short interview"
   },
   "plugins": [
     {
-      "name": "ai-devkit",
-      "source": "./plugins/ai-devkit",
+      "name": "urkit",
+      "source": "./plugins/urkit",
       "description": "Interviews you, plans a small AI dev kit for your project, and builds it once you approve"
     }
   ]

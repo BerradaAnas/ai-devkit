@@ -1,5 +1,5 @@
 {
-  "name": "ai-devkit",
+  "name": "urkit",
   "version": "0.1.0",
   "description": "Interviews you about your project, plans a small AI dev kit (CLAUDE.md or AGENTS.md, rules, skills, hooks, permissions, MCP on request) and builds it once you approve. Uses Claude Code's own features first.",
   "author": {

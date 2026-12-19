@@ -3,7 +3,7 @@
 #   bash tests/test-hooks.sh
 set -u
 
-HOOKS="$(cd "$(dirname "$0")/.." && pwd)/plugins/ai-devkit/skills/setup/templates/hooks"
+HOOKS="$(cd "$(dirname "$0")/.." && pwd)/plugins/urkit/skills/setup/templates/hooks"
 export CLAUDE_PROJECT_DIR=/project
 fails=0
 

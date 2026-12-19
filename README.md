@@ -1,4 +1,4 @@
-# AI Dev Kit
+# urKit
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
@@ -9,7 +9,7 @@ You run one command, answer a short interview, approve a plan, and Claude
 builds the project's AI dev kit in the project folder.
 
 <p align="center">
-  <img src="docs/hero.svg" alt="Install the plugin, run /ai-devkit:setup, approve the plan, and get CLAUDE.md, rules, skills and settings" width="880">
+  <img src="docs/hero.svg" alt="Install the plugin, run /urkit:setup, approve the plan, and get CLAUDE.md, rules, skills and settings" width="880">
 </p>
 
 <!-- To use a real recording instead, save it as docs/demo.gif and change the src above. -->
@@ -20,13 +20,13 @@ In a terminal:
 
 ```bash
 claude plugin marketplace add BerradaAnas/ai-devkit
-claude plugin install ai-devkit@ai-devkit-marketplace
+claude plugin install urkit@urkit-marketplace
 ```
 
 Then open Claude Code in your project and run:
 
 ```
-/ai-devkit:setup a small Node API for tracking expenses
+/urkit:setup a small Node API for tracking expenses
 ```
 
 The text after the command is optional. Claude looks at the project, asks a
@@ -51,7 +51,7 @@ support, `/import`, the skill-creator plugin, official plugins,
 ├── .claude-plugin/
 │   └── marketplace.json          # makes this repo a plugin marketplace
 ├── plugins/
-│   └── ai-devkit/
+│   └── urkit/
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # plugin manifest
 │       └── skills/
@@ -86,22 +86,22 @@ From the folder that holds this README:
 1. Check the files and the hook templates:
    ```bash
    claude plugin validate .
-   claude plugin validate plugins/ai-devkit
+   claude plugin validate plugins/urkit
    bash tests/test-hooks.sh
    ```
 2. Try it in a test project without installing anything:
    ```bash
    cd ~/sandbox/test-project
-   claude --plugin-dir /path/to/this/repo/plugins/ai-devkit
+   claude --plugin-dir /path/to/this/repo/plugins/urkit
    ```
    Then in the session:
    ```
-   /ai-devkit:setup a small Node API for tracking expenses
+   /urkit:setup a small Node API for tracking expenses
    ```
 3. Or install it from the local marketplace, the way users will:
    ```bash
    claude plugin marketplace add /path/to/this/repo
-   claude plugin install ai-devkit@ai-devkit-marketplace
+   claude plugin install urkit@urkit-marketplace
    ```
    After you edit a file, run `/reload-plugins` in the session.
 
@@ -120,25 +120,26 @@ In each one, after the build: `/memory`, `/context`, `/hooks` and
 
 ## Install from GitHub
 
-The repository is private for now, so only GitHub accounts with access to it
-can install from it. On a machine where git can reach the repository:
+The repository is public, so anyone can install from it:
 
 ```bash
 claude plugin marketplace add BerradaAnas/ai-devkit
-claude plugin install ai-devkit@ai-devkit-marketplace
+claude plugin install urkit@urkit-marketplace
 ```
 
 or in a session: `/plugin marketplace add BerradaAnas/ai-devkit`.
 
 Raise `version` in `plugin.json` for each release, so users get the update.
-To share it with everyone, make the repository public on GitHub.
 
 ## Names
 
-`ai-devkit` is a working name. To rename, change the plugin `name` in
-`plugin.json`, the entry `name` in `marketplace.json` (keep the two the same),
-and the folder under `plugins/`. Names can't start with `claude-` or
-`anthropic-`.
+The plugin is **urKit** (your kit: a dev kit for your project). Its id is
+`urkit`, so the command is `/urkit:setup`. The GitHub repository
+is still `BerradaAnas/ai-devkit`.
+
+To rename it again, change the plugin `name` in `plugin.json`, the entry
+`name` in `marketplace.json` (keep the two the same), and the folder under
+`plugins/`. Names can't start with `claude-` or `anthropic-`.
 
 ## Roadmap
 

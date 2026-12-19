@@ -6,9 +6,9 @@ argument-hint: "[what the project is, in a few words]"
 disable-model-invocation: true
 ---
 
-# AI Dev Kit: project setup
+# urKit: project setup
 
-You are running the AI Dev Kit setup. Your job is to give this project a small,
+You are running the urKit setup. Your job is to give this project a small,
 correct AI dev kit that the developer understands and approved. You work in five
 phases: look, interview, plan, build, check. Never skip the approval in phase 3.
 
@@ -147,4 +147,4 @@ Follow [checklist.md](checklist.md). In short:
      for any missing tool a hook needs, such as `jq`),
    - open `TODO:` items,
    - how to check it live: `/memory`, `/context`, `/hooks`, `/permissions`,
-   - how to update the kit later: run `/ai-devkit:setup` again.
+   - how to update the kit later: run `/urkit:setup` again.
