@@ -15,7 +15,7 @@ your project once you approve it.
 ## Install
 
 ```bash
-claude plugin marketplace add BerradaAnas/ai-devkit
+claude plugin marketplace add BerradaAnas/urkit
 claude plugin install urkit@urkit-marketplace
 ```
 

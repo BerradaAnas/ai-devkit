@@ -5,7 +5,7 @@
   "author": {
     "name": "Anas Berrada"
   },
-  "repository": "https://github.com/BerradaAnas/ai-devkit",
+  "repository": "https://github.com/BerradaAnas/urkit",
   "license": "MIT",
   "keywords": ["setup", "init", "claude-md", "agents-md", "rules", "hooks", "skills", "devkit"]
 }

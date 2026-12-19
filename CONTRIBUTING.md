@@ -76,8 +76,8 @@ release, so users get the update.
 ## Renaming
 
 The plugin is **urKit** (your kit: a dev kit for your project). Its id is
-`urkit`, so the command is `/urkit:setup`. The GitHub repository
-is still `BerradaAnas/ai-devkit`.
+`urkit`, so the command is `/urkit:setup`, and the repository is
+`BerradaAnas/urkit`.
 
 To rename it again, change the plugin `name` in `plugin.json`, the entry
 `name` in `marketplace.json` (keep the two the same), and the folder under
@@ -87,6 +87,6 @@ To rename it again, change the plugin `name` in `plugin.json`, the entry
 
 - **v0.1 (MVP):** this version.
 - **v2:** improve what the MVP builds, using real test runs; update mode from
-  `.claude/devkit-plan.md`; evals for the skill; optional stack packs such as
+  `.claude/urkit-plan.md`; evals for the skill; optional stack packs such as
   Salesforce (Apex, LWC, `sf` CLI).
 - **Later:** other AI tools such as Gemini, through `AGENTS.md`.

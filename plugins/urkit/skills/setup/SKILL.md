@@ -59,7 +59,7 @@ use a subagent (Explore) so the main context stays small. Find:
   `AGENTS.md`, `.claude/` (settings, rules, skills, agents, hooks), `.mcp.json`,
   and other tools' files (`.cursor/rules`, `GEMINI.md`, `.github/copilot-instructions.md`,
   `.codex/`).
-- **Previous run:** `.claude/devkit-plan.md`. If it exists, this is an update:
+- **Previous run:** `.claude/urkit-plan.md`. If it exists, this is an update:
   read it, tell the developer what the kit holds now, and ask what to change
   instead of starting over.
 - **Sensitive files:** `.env*`, key files, `secrets/`, credentials.
@@ -95,7 +95,7 @@ plan again until it is approved. Do not write any file until they approve.
 
 Work in this order. Templates are in [templates/](templates/).
 
-1. **Save the plan** to `.claude/devkit-plan.md` so a later run can update the kit.
+1. **Save the plan** to `.claude/urkit-plan.md` so a later run can update the kit.
 2. **Instruction file.**
    - No instruction file yet: run `/init` through the Skill tool to draft
      `CLAUDE.md`, then edit the draft so it matches the approved plan and the
@@ -125,7 +125,7 @@ Work in this order. Templates are in [templates/](templates/).
    silently: tell the developer which tool is missing and the command to
    install it (`brew install jq`, `sudo apt install jq`, or
    `winget install jqlang.jq`), and ask whether to add the hook now or leave
-   it out. Record the choice in `.claude/devkit-plan.md`.
+   it out. Record the choice in `.claude/urkit-plan.md`.
 6. **MCP servers**, only if the developer asked: `.mcp.json` from
    [templates/mcp.json](templates/mcp.json). Use servers they named from
    official sources. Keys and tokens go in environment variables, never in the file.
